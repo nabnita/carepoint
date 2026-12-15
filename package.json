@@ -1,4 +1,7 @@
 {
+  "name": "carepoint",
+  "private": true,
+  "version": "1.0.0",
   "dependencies": {
     "@neon/config": "^1.14.20",
     "@neon/env": "^2.1.23"
