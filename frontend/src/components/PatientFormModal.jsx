@@ -125,9 +125,9 @@ export default function PatientFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="patient-form-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-hidden rounded-t-[20px] border border-line bg-panel shadow-[0_28px_80px_-24px_rgba(29,37,48,0.45)] animate-pop-in sm:rounded-[18px]"
+        className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[20px] border border-line bg-panel shadow-[0_28px_80px_-24px_rgba(29,37,48,0.45)] animate-pop-in sm:rounded-[18px]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 sm:py-5">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <h2
               id="patient-form-title"
@@ -152,8 +152,8 @@ export default function PatientFormModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="max-h-[calc(92vh-9.5rem)] space-y-4 overflow-y-auto px-5 py-5 sm:max-h-[68vh] sm:px-6">
+        <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
             {serverError && (
               <div className="flex items-start gap-2 rounded-[10px] border border-rust/20 bg-rust/[0.05] px-3 py-2.5 text-[12.5px] text-rust">
                 <AlertTriangle
@@ -296,7 +296,7 @@ export default function PatientFormModal({
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-line bg-paper/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+          <div className="flex shrink-0 flex-col gap-2 border-t border-line bg-paper/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
             <button
               type="button"
               onClick={onClose}
