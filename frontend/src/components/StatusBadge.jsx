@@ -2,16 +2,17 @@ export default function StatusBadge({ status }) {
   const admitted = status === "ADMITTED";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[6px] border px-2 py-0.5 text-[11.5px] font-semibold ${
         admitted
-          ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
-          : "bg-slate-100 text-slate-600 ring-slate-200"
+          ? "border-harbour/20 bg-harbour-tint text-harbour"
+          : "border-line bg-surface text-muted"
       }`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          admitted ? "bg-emerald-500" : "bg-slate-400"
+          admitted ? "bg-harbour" : "bg-muted/60"
         }`}
+        aria-hidden="true"
       />
       {admitted ? "Admitted" : "Discharged"}
     </span>

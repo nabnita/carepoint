@@ -18,21 +18,23 @@ function Field({ label, htmlFor, error, className = "", children }) {
     <div className={className}>
       <label
         htmlFor={htmlFor}
-        className="mb-1 block text-sm font-medium text-slate-700"
+        className="mb-1.5 block text-[12.5px] font-medium text-ink/80"
       >
-        {label} <span className="text-rose-500">*</span>
+        {label} <span className="text-rust">*</span>
       </label>
       {children}
-      {error && <p className="mt-1 text-xs font-medium text-rose-600">{error}</p>}
+      {error && (
+        <p className="mt-1.5 text-[11.5px] font-medium text-rust">{error}</p>
+      )}
     </div>
   );
 }
 
 function inputClass(hasError) {
-  return `h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+  return `h-11 w-full rounded-[10px] border bg-panel px-3 text-[14px] text-ink transition-colors placeholder:text-muted/75 focus:outline-none focus:ring-2 ${
     hasError
-      ? "border-rose-300 focus:border-rose-500 focus:ring-rose-500/25"
-      : "border-slate-300 focus:border-teal-500 focus:ring-teal-500/25"
+      ? "border-rust/60 focus:border-rust focus:ring-rust/15"
+      : "border-line focus:border-harbour focus:ring-harbour/15"
   }`;
 }
 
@@ -114,7 +116,7 @@ export default function PatientFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm animate-fade-in sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 backdrop-blur-[2px] animate-fade-in sm:items-center sm:p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
@@ -123,17 +125,17 @@ export default function PatientFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="patient-form-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-hidden rounded-t-2xl bg-white shadow-2xl animate-pop-in sm:rounded-2xl"
+        className="max-h-[92vh] w-full max-w-2xl overflow-hidden rounded-t-[20px] border border-line bg-panel shadow-[0_28px_80px_-24px_rgba(29,37,48,0.45)] animate-pop-in sm:rounded-[18px]"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6 sm:py-5">
           <div>
             <h2
               id="patient-form-title"
-              className="text-base font-semibold text-slate-900"
+              className="font-display text-[26px] leading-none tracking-[-0.01em] text-ink"
             >
               {isEdit ? "Edit patient" : "New patient admission"}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="mt-1.5 text-[12.5px] text-muted">
               {isEdit
                 ? "Update the patient record and save your changes."
                 : "Fill in the details below to admit a new patient."}
@@ -144,17 +146,21 @@ export default function PatientFormModal({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-surface/60 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-harbour/30 disabled:opacity-50 sm:h-10 sm:w-10"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} noValidate>
-          <div className="max-h-[calc(92vh-9.5rem)] space-y-4 overflow-y-auto px-5 py-5 sm:max-h-[68vh]">
+          <div className="max-h-[calc(92vh-9.5rem)] space-y-4 overflow-y-auto px-5 py-5 sm:max-h-[68vh] sm:px-6">
             {serverError && (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700">
-                <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 rounded-[10px] border border-rust/20 bg-rust/[0.05] px-3 py-2.5 text-[12.5px] text-rust">
+                <AlertTriangle
+                  size={16}
+                  className="mt-0.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{serverError}</span>
               </div>
             )}
@@ -290,21 +296,21 @@ export default function PatientFormModal({
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3.5">
+          <div className="flex flex-col gap-2 border-t border-line bg-paper/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50"
+              className="h-11 rounded-[10px] border border-line bg-transparent px-4 text-[13px] font-medium text-ink transition-colors hover:bg-surface/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-harbour/30 disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-teal-600 px-5 text-sm font-semibold text-white shadow-sm shadow-teal-600/20 transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-70"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-harbour px-5 text-[13px] font-semibold text-panel transition-all duration-200 hover:-translate-y-px hover:bg-harbour-dark active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-harbour/35 focus-visible:ring-offset-2 focus-visible:ring-offset-panel disabled:opacity-70"
             >
-              {submitting && <Loader2 size={16} className="animate-spin" />}
+              {submitting && <Loader2 size={15} className="animate-spin" />}
               {isEdit ? "Save changes" : "Admit patient"}
             </button>
           </div>

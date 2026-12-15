@@ -1,21 +1,41 @@
 import { HeartPulse } from "lucide-react";
 
+function todayLabel() {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }).format(new Date());
+  } catch {
+    return "";
+  }
+}
+
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/85 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm shadow-teal-600/30">
-          <HeartPulse size={22} strokeWidth={2.2} />
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[76px] max-w-[1240px] items-center gap-3.5 px-4 sm:px-6 lg:px-8">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-harbour text-panel ring-1 ring-inset ring-harbour-dark/20">
+          <HeartPulse size={21} strokeWidth={2} aria-hidden="true" />
         </div>
-        <div className="leading-tight">
-          <h1 className="text-lg font-bold tracking-tight text-slate-900">
+        <div className="min-w-0 leading-none">
+          <h1 className="font-display text-[26px] leading-none tracking-[-0.01em] text-ink">
             CarePoint
           </h1>
-          <p className="text-xs text-slate-500">Patient Admission Management</p>
+          <p className="mt-1 hidden text-[11.5px] leading-none text-muted min-[380px]:block">
+            Patient admission management
+          </p>
         </div>
-        <div className="ml-auto hidden items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 sm:flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          System online
+        <div className="ml-auto hidden items-center gap-4 sm:flex">
+          <span className="text-[12px] font-medium text-muted">
+            {todayLabel()}
+          </span>
+          <span className="h-4 w-px bg-line" aria-hidden="true" />
+          <span className="text-[12px] font-medium text-ink/75">
+            Ward register
+          </span>
         </div>
       </div>
     </header>

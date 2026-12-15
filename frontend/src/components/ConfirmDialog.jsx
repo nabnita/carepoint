@@ -15,7 +15,7 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-[2px] animate-fade-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !loading) onCancel();
       }}
@@ -24,30 +24,37 @@ export default function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl animate-pop-in"
+        className="w-full max-w-[420px] rounded-[16px] border border-line bg-panel p-5 shadow-[0_24px_60px_-24px_rgba(29,37,48,0.4)] animate-pop-in sm:p-6"
       >
         <div className="flex gap-4">
           <div
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-              danger ? "bg-rose-50 text-rose-600" : "bg-amber-50 text-amber-600"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border ${
+              danger
+                ? "border-rust/20 bg-rust/[0.06] text-rust"
+                : "border-harbour/20 bg-harbour-tint text-harbour"
             }`}
           >
-            <AlertTriangle size={22} />
+            <AlertTriangle size={19} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 id="confirm-title" className="text-base font-semibold text-slate-900">
+            <h3
+              id="confirm-title"
+              className="font-display text-[24px] leading-tight tracking-[-0.01em] text-ink"
+            >
               {title}
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">{message}</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+              {message}
+            </p>
           </div>
         </div>
 
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-50"
+            className="h-11 rounded-[10px] border border-line bg-transparent px-4 text-[13px] font-medium text-ink transition-colors hover:bg-surface/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-harbour/30 disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -55,13 +62,13 @@ export default function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 disabled:opacity-70 ${
+            className={`inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-[13px] font-semibold text-panel transition-all duration-200 hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-panel disabled:opacity-70 ${
               danger
-                ? "bg-rose-600 hover:bg-rose-700 focus:ring-rose-500/40"
-                : "bg-teal-600 hover:bg-teal-700 focus:ring-teal-500/40"
+                ? "bg-rust hover:bg-rust-dark focus-visible:ring-rust/35"
+                : "bg-harbour hover:bg-harbour-dark focus-visible:ring-harbour/35"
             }`}
           >
-            {loading && <Loader2 size={16} className="animate-spin" />}
+            {loading && <Loader2 size={15} className="animate-spin" />}
             {confirmLabel}
           </button>
         </div>

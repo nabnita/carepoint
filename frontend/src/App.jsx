@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Plus } from "lucide-react";
 import Header from "./components/Header";
 import StatsCards from "./components/StatsCards";
 import FilterBar from "./components/FilterBar";
@@ -183,53 +184,65 @@ export default function App() {
     <div className="min-h-screen">
       <Header />
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            Patient dashboard
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Admit patients, track status and manage ward records.
-          </p>
-        </div>
-
-        <StatsCards stats={stats} loading={statsLoading} />
-
-        <FilterBar
-          searchInput={searchInput}
-          onSearchChange={setSearchInput}
-          filters={filters}
-          onFilterChange={handleFilterChange}
-          onReset={handleResetFilters}
-          metadata={metadata}
-          onAdd={openAddModal}
-          hasActiveFilters={hasActiveFilters}
-        />
-
-        {metadataError && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            Some dropdown options could not be loaded. Please refresh the page.
+      <main className="mx-auto max-w-[1240px] px-4 pb-10 pt-7 animate-rise sm:px-6 sm:pt-10 lg:px-8">
+        <section className="mb-7 flex flex-col gap-5 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="font-display text-[36px] leading-[1.05] tracking-[-0.015em] text-ink sm:text-[44px]">
+              Patient <em className="italic text-harbour">dashboard</em>
+            </h2>
+            <p className="mt-2 max-w-md text-[14px] leading-relaxed text-muted">
+              Admit patients, track status and manage ward records.
+            </p>
           </div>
-        )}
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-harbour px-5 text-[13px] font-semibold text-panel transition-all duration-200 hover:-translate-y-px hover:bg-harbour-dark active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-harbour/35 focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:w-auto"
+          >
+            <Plus size={17} strokeWidth={2.2} aria-hidden="true" />
+            Add patient
+          </button>
+        </section>
 
-        <PatientTable
-          patients={patients}
-          total={total}
-          loading={loading}
-          error={error}
-          onRetry={refetch}
-          onEdit={openEditModal}
-          onDelete={setDeleteTarget}
-          onDischarge={setDischargeTarget}
-          onAdd={openAddModal}
-          hasActiveFilters={hasActiveFilters}
-          onClearFilters={handleResetFilters}
-          dischargingId={dischargeSubmitting ? dischargeTarget?.id : null}
-        />
+        <div className="space-y-5 sm:space-y-6">
+          <StatsCards stats={stats} loading={statsLoading} />
+
+          <FilterBar
+            searchInput={searchInput}
+            onSearchChange={setSearchInput}
+            filters={filters}
+            onFilterChange={handleFilterChange}
+            onReset={handleResetFilters}
+            metadata={metadata}
+            hasActiveFilters={hasActiveFilters}
+          />
+
+          {metadataError && (
+            <div className="rounded-[12px] border border-rust/20 bg-rust/[0.05] px-4 py-3 text-[13px] text-rust">
+              Some dropdown options could not be loaded. Please refresh the page.
+            </div>
+          )}
+
+          <PatientTable
+            patients={patients}
+            total={total}
+            loading={loading}
+            error={error}
+            onRetry={refetch}
+            onEdit={openEditModal}
+            onDelete={setDeleteTarget}
+            onDischarge={setDischargeTarget}
+            onAdd={openAddModal}
+            hasActiveFilters={hasActiveFilters}
+            onClearFilters={handleResetFilters}
+            dischargingId={dischargeSubmitting ? dischargeTarget?.id : null}
+          />
+        </div>
       </main>
 
-      <footer className="mx-auto max-w-7xl px-4 pb-8 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
-        CarePoint · Patient Admission Management
+      <footer className="mx-auto flex max-w-[1240px] flex-col gap-1 border-t border-line px-4 py-6 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <span>CarePoint · Patient admission management</span>
+        <span>Admission desk</span>
       </footer>
 
       <PatientFormModal
